@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    serverActions: {
+      allowedOrigins: ["localhost:3000", "*.devtunnels.ms", "*.ngrok-free.app"],
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {
