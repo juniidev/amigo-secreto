@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { deleteSecretSantaGroup } from "@/actions/gameActions";
 import { saveEventToHistory, removeEventFromHistory } from "@/lib/localHistory";
-import { PlusCircle, Trash2, Copy, Check } from "lucide-react";
+import { Plus, Trash2, Link2, Check } from "lucide-react";
 
 interface AdminRoomControlsProps {
   adminToken: string;
@@ -25,7 +25,7 @@ export default function AdminRoomControls({
       id: adminToken,
       role: "admin",
       groupName,
-      url: `/sala/${adminToken}`,
+      url: "/sala/" + adminToken,
     });
   }, [adminToken, groupName]);
 
@@ -54,30 +54,30 @@ export default function AdminRoomControls({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-medium text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-zinc-50 hover:text-zinc-900 active:scale-[0.98] transition"
         >
-          <PlusCircle className="h-4 w-4" />
+          <Plus className="h-3.5 w-3.5" strokeWidth={2} />
           Nueva sala
         </Link>
 
         <button
           type="button"
           onClick={handleCopyAdminLink}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/80 bg-white px-3 py-2 text-xs font-medium text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:bg-zinc-50 hover:text-zinc-900 active:scale-[0.98] transition cursor-pointer"
         >
           {copiedAdmin ? (
             <>
-              <Check className="h-4 w-4 text-emerald-600" />
-              <span className="text-emerald-600">Link de sala copiado</span>
+              <Check className="h-3.5 w-3.5 text-emerald-600" strokeWidth={2} />
+              <span className="text-emerald-700">Enlace de sala copiado</span>
             </>
           ) : (
             <>
-              <Copy className="h-4 w-4 text-slate-500" />
-              Guardar link de organizador
+              <Link2 className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.75} />
+              <span>Copiar enlace de control</span>
             </>
           )}
         </button>
@@ -87,10 +87,10 @@ export default function AdminRoomControls({
         type="button"
         onClick={handleDelete}
         disabled={deleting}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium text-zinc-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 transition cursor-pointer"
       >
-        <Trash2 className="h-4 w-4" />
-        {deleting ? "Eliminando..." : "Eliminar sala"}
+        <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+        <span>{deleting ? "Eliminando..." : "Eliminar"}</span>
       </button>
     </div>
   );

@@ -16,29 +16,36 @@ export default function FooterCopyright() {
       setUnlocked(true);
       setTaps(0);
       confetti({
-        particleCount: 90,
-        spread: 80,
-        origin: { y: 0.9 },
+        particleCount: 70,
+        spread: 65,
+        origin: { y: 0.92 },
+        colors: ["#D95D39", "#18181B", "#E4E4E7"],
       });
       setTimeout(() => setUnlocked(false), 4000);
     }
   };
 
   return (
-    <footer className="py-8 text-center text-xs text-slate-400 select-none space-y-3">
+    <footer className="mx-auto w-full max-w-lg border-t border-zinc-200/70 px-4 py-8 text-center text-xs text-zinc-400 select-none space-y-3">
       <nav
         aria-label="Enlaces legales"
-        className="flex flex-wrap items-center justify-center gap-4 text-slate-500"
+        className="flex flex-wrap items-center justify-center gap-4 text-zinc-500"
       >
-        <Link href="/acerca" className="hover:text-slate-800 transition">
+        <Link href="/acerca" className="hover:text-zinc-900 transition-colors">
           Acerca de
         </Link>
-        <span>·</span>
-        <Link href="/privacidad" className="hover:text-slate-800 transition">
+        <span className="text-zinc-300">/</span>
+        <Link
+          href="/privacidad"
+          className="hover:text-zinc-900 transition-colors"
+        >
           Privacidad
         </Link>
-        <span>·</span>
-        <Link href="/terminos" className="hover:text-slate-800 transition">
+        <span className="text-zinc-300">/</span>
+        <Link
+          href="/terminos"
+          className="hover:text-zinc-900 transition-colors"
+        >
           Términos
         </Link>
       </nav>
@@ -47,10 +54,10 @@ export default function FooterCopyright() {
         <button
           type="button"
           onClick={handleTap}
-          className="cursor-pointer transition hover:text-slate-600 active:scale-95"
+          className="cursor-pointer transition-colors hover:text-zinc-600 active:scale-[0.98]"
         >
           {unlocked
-            ? "🎅 ¡Modo Santa desbloqueado! Hecho con cariño por Henry"
+            ? "Modo anfitrión activado · Hecho por Henry"
             : "© 2026 AQuien · Henry. Todos los derechos reservados."}
         </button>
       </div>

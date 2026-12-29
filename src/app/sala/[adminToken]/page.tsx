@@ -1,13 +1,22 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import WhatsappShareBtn from "@/components/WhatsappShareBtn";
-import { Gift, Calendar, Wallet, Eye, Clock, ShieldAlert } from "lucide-react";
 import AdminRoomControls from "@/components/AdminRoomControls";
+import { Calendar, Wallet, Info } from "lucide-react";
 
 export const instant = false;
 
 interface AdminRoomPageProps {
   params: Promise<{ adminToken: string }>;
+}
+
+function getInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
 }
 
 export default async function AdminRoomPage({ params }: AdminRoomPageProps) {
@@ -30,83 +39,107 @@ export default async function AdminRoomPage({ params }: AdminRoomPageProps) {
     notFound();
   }
 
+  const viewedCount = group.participants.filter((p) => p.hasViewed).length;
+  const totalCount = group.participants.length;
+
   return (
     <div className="space-y-6">
       <AdminRoomControls adminToken={group.adminToken} groupName={group.name} />
 
-      {/* Encabezado del grupo */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700 mb-2">
-              <Gift className="h-3.5 w-3.5" />
-              Panel del organizador
+      {/* Tarjeta resumen del evento */}
+      <section className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-5">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-emerald-600">
+              Panel del anfitrión
             </span>
-            <h1 className="text-2xl font-bold text-slate-900">{group.name}</h1>
+            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium tabular-nums text-zinc-600">
+              {viewedCount}/{totalCount} abiertos
+            </span>
           </div>
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+            {group.name}
+          </h1>
         </div>
 
         {(group.budget || group.eventDate) && (
-          <div className="flex flex-wrap gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+          <div className="grid grid-cols-2 gap-3 border-t border-zinc-100 pt-4">
             {group.budget && (
-              <div className="flex items-center gap-1.5">
-                <Wallet className="h-4 w-4 text-rose-500" />
-                <span>
-                  Presupuesto: <strong>{group.budget}</strong>
+              <div className="space-y-0.5">
+                <span className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
+                  <Wallet className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  Presupuesto
                 </span>
+                <p className="text-sm font-semibold tabular-nums text-zinc-900">
+                  {group.budget}
+                </p>
               </div>
             )}
             {group.eventDate && (
-              <div className="flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-rose-500" />
-                <span>
-                  Fecha: <strong>{group.eventDate}</strong>
+              <div className="space-y-0.5">
+                <span className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
+                  <Calendar className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  Entrega
                 </span>
+                <p className="text-sm font-semibold tabular-nums text-zinc-900">
+                  {group.eventDate}
+                </p>
               </div>
             )}
           </div>
         )}
 
-        <div className="flex items-start gap-2.5 rounded-xl bg-amber-50 p-3.5 text-xs text-amber-800 border border-amber-200/70">
-          <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-zinc-200/70 bg-zinc-50/70 p-3 text-xs leading-relaxed text-zinc-500">
+          <Info
+            className="h-4 w-4 shrink-0 text-zinc-400 mt-0.5"
+            strokeWidth={1.75}
+          />
           <p>
-            <strong>Guarda esta página en tus favoritos.</strong> Desde aquí
-            puedes enviar los enlaces privados y revisar quién ya descubrió su
-            amigo secreto sin arruinar la sorpresa.
+            Envía cada enlace privado por WhatsApp. Nadie más podrá ver a quién
+            le tocó a cada persona.
           </p>
         </div>
-      </div>
+      </section>
 
-      {/* Lista de envío por WhatsApp */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-800">
-            Enviar enlaces privados ({group.participants.length})
+      {/* Lista de participantes con avatares */}
+      <section className="rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
+        <div className="border-b border-zinc-100 px-6 py-4">
+          <h2 className="text-sm font-semibold tracking-tight text-zinc-900">
+            Invitaciones privadas
           </h2>
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-zinc-100">
           {group.participants.map((participant) => (
             <div
               key={participant.id}
-              className="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1"
+              className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-zinc-50/60 transition-colors"
             >
-              <div className="min-w-0">
-                <p className="truncate font-medium text-slate-900">
-                  {participant.name}
-                </p>
-                <div className="mt-0.5 flex items-center gap-1.5 text-xs">
-                  {participant.hasViewed ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
-                      <Eye className="h-3.5 w-3.5" />
-                      Ya vio su resultado
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/80 text-xs font-semibold text-zinc-700">
+                  {getInitials(participant.name)}
+                </div>
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-zinc-900">
+                    {participant.name}
+                  </p>
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        participant.hasViewed ? "bg-emerald-500" : "bg-zinc-300"
+                      }`}
+                    />
+                    <span
+                      className={
+                        participant.hasViewed
+                          ? "font-medium text-emerald-700"
+                          : "text-zinc-400"
+                      }
+                    >
+                      {participant.hasViewed ? "Ya vio su amigo" : "Pendiente"}
                     </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-slate-400">
-                      <Clock className="h-3.5 w-3.5" />
-                      Pendiente de abrir
-                    </span>
-                  )}
+                  </div>
                 </div>
               </div>
 
@@ -118,7 +151,7 @@ export default async function AdminRoomPage({ params }: AdminRoomPageProps) {
             </div>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Copy, Check } from "lucide-react";
+import { Send, Copy, Check } from "lucide-react";
 
 interface WhatsappShareBtnProps {
   participantName: string;
@@ -17,7 +17,7 @@ export default function WhatsappShareBtn({
   const [copied, setCopied] = useState(false);
 
   const getShareUrl = () => {
-    return `${window.location.origin}/revelar/${participantToken}`;
+    return window.location.origin + "/revelar/" + participantToken;
   };
 
   const handleCopy = async () => {
@@ -28,11 +28,11 @@ export default function WhatsappShareBtn({
 
   const handleWhatsapp = () => {
     const raw =
-      "¡Hola " +
+      "Hola " +
       participantName +
-      "! Ya se hizo el sorteo de Amigo Secreto para *" +
+      ", ya está listo el sorteo de *" +
       groupName +
-      "*. Descubre a quién le regalas aquí: " +
+      "* en AQuien. Abre tu sobre privado aquí para descubrir a quién te toca regalarle: " +
       getShareUrl();
 
     const url = new URL("https://wa.me");
@@ -41,21 +41,21 @@ export default function WhatsappShareBtn({
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 shrink-0">
       <button
         type="button"
         onClick={handleCopy}
-        title="Copiar enlace secreto"
-        className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+        title="Copiar enlace privado"
+        className="inline-flex items-center gap-1 rounded-lg border border-zinc-200/80 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 active:scale-95 transition cursor-pointer"
       >
         {copied ? (
           <>
-            <Check className="h-4 w-4 text-emerald-600" />
-            <span className="text-emerald-600">Copiado</span>
+            <Check className="h-3.5 w-3.5 text-emerald-600" strokeWidth={2} />
+            <span className="text-emerald-700">Copiado</span>
           </>
         ) : (
           <>
-            <Copy className="h-4 w-4 text-slate-500" />
+            <Copy className="h-3.5 w-3.5 text-zinc-400" strokeWidth={1.75} />
             <span className="hidden sm:inline">Copiar</span>
           </>
         )}
@@ -64,10 +64,10 @@ export default function WhatsappShareBtn({
       <button
         type="button"
         onClick={handleWhatsapp}
-        className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 active:scale-95 transition cursor-pointer"
       >
-        <MessageCircle className="h-4 w-4" />
-        <span>Enviar</span>
+        <Send className="h-3 w-3" strokeWidth={2} />
+        <span>WhatsApp</span>
       </button>
     </div>
   );

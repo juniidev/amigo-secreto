@@ -5,12 +5,15 @@ import { Analytics } from "@vercel/analytics/react";
 import FooterCopyright from "@/components/FooterCopyright";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "AQuien | Organiza tu amigo secreto sin enredos",
+  title: "AQuien — Intercambios de regalo sin fricción",
   description:
-    "Crea tu sorteo de amigo secreto en segundos, configura exclusiones y comparte los enlaces directos por WhatsApp.",
+    "Organiza tu amigo secreto con reglas de exclusión, listas de deseos y enlaces privados directos por WhatsApp.",
 };
 
 export default function RootLayout({
@@ -23,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${inter.className} flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased selection:bg-rose-100 selection:text-rose-900`}
+        className={`${inter.className} flex min-h-screen flex-col bg-[#FAFAFA] text-zinc-900 antialiased selection:bg-emerald-600/15 selection:text-emerald-600`}
       >
         {adsenseClientId && (
           <Script
@@ -34,7 +37,7 @@ export default function RootLayout({
           />
         )}
 
-        <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:py-12">
+        <main className="mx-auto w-full max-w-lg flex-1 px-4 py-10 sm:py-14">
           {children}
         </main>
 
